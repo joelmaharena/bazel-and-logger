@@ -1,0 +1,4 @@
+[ERROR] 14:00:01 Build failed on shard 1
+[INFO] 14:00:02 Cache hit for target //:core
+[ERROR] 14:00:05 Timeout waiting for worker
+[INFO] 14:00:10 Build successful

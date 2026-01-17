@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: build-monitor-deployment
+  labels:
+    app: build-monitor
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: build-monitor
+  template:
+    metadata:
+      labels:
+        app: build-monitor
+    spec:
+      containers:
+      - name: monitor-container
+        image: ericsson-monitor:v1
+
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+
+        livenessProbe:
+          exec:
+            command:
+            - container
+            - /app/buid_logs.txt
+          initialDelaySeconds: 5
+          periodSeconds: 5 
